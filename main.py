@@ -1,12 +1,12 @@
 from src.api import APIAdapter
-from src.working_files import JsonSave
+from src.working_files import JsonSave, Add_get_del_files
 
 
 def main():
     countr = input("""Здравствуйте!
-      Введите континент из списка в котором хотите посмотреть страны.
-      Европа, Азия, Африка, Северная Америка, Южная Америка: - 
-      """)
+                  Введите континент из списка в котором хотите посмотреть страны.
+                  Европа, Азия, Африка, Северная Америка, Южная Америка: -
+                  """)
 
     if countr == "Европа":
         print("United Kingdom, France, Germany, Netherlands, Belgium, Luxembourg, Switzerland, Austria"
@@ -30,7 +30,8 @@ def main():
               "Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica, Panama, Belize"
               "Cuba, Dominican Republic, Haiti, Jamaica, Bahamas, Puerto Rico")
     elif countr == "Южная Америка":
-        print("Brazil, Argentina, Colombia, Peru, Venezuela, Chile, Ecuador, Bolivia, Paraguay, Uruguay, Guyana, Suriname")
+        print("Brazil, Argentina, Colombia, Peru, Venezuela, Chile, Ecuador,"
+              " Bolivia, Paraguay, Uruguay, Guyana, Suriname")
     else:
         print("Введен не корректный континент")
 
@@ -39,12 +40,14 @@ def main():
     user_data = country_all.get_aeroplanes(country)
     json_saver = JsonSave()
     json_saver.save_json(user_data)
+    add_files = Add_get_del_files(user_data)
+    add_files.add_file(user_data)
 
     n_height = input("Введите количество самолетов (цифрой) топ по высоте : ")
     data = []
 
     for item in user_data["states"]:
-        if item[7] != None:
+        if item[7] is not None:
             data.append(item)
 
     sorted_data = sorted(data, key=lambda x: x[7], reverse=True)
