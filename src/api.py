@@ -12,8 +12,8 @@ class api_abc(ABC):
 class APIAdapter(api_abc):
 
     def __init__(self) -> None:
-        self.openstreetmap_url = 'https://nominatim.openstreetmap.org/search'
-        self.opensky_url = 'https://opensky-network.org/api/states/all?'
+        self.__openstreetmap_url = 'https://nominatim.openstreetmap.org/search'
+        self.__opensky_url = 'https://opensky-network.org/api/states/all?'
         self.aeroplanes = None
 
     def get_aeroplanes(self, country: str) -> None:
@@ -28,7 +28,7 @@ class APIAdapter(api_abc):
             'limit': 1,
         }
 
-        response = get(url=self.openstreetmap_url, params=params_nominatim, headers=headers_nominatim)
+        response = get(url=self.__openstreetmap_url, params=params_nominatim, headers=headers_nominatim)
 
         data = response.json()
 
@@ -41,7 +41,7 @@ class APIAdapter(api_abc):
             'lomax': geo_coordinates[3],
         }
 
-        response = get(url=self.opensky_url, params=params)
+        response = get(url=self.__opensky_url, params=params)
 
         self.aeroplanes = response.json()
 
